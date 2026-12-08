@@ -28,6 +28,6 @@ Route::get('/staff/{staff_id}/{staff_name}/{role}/{salary}', function ($staff_id
     return "Student ID : " . $staff_id . "<br>Name : " . $staff_name . "<br>Role : " . $role . "<br>Salary : " . $salary;
 })->name('staff');
 
-Route::get('/student', [StudentController::class, 'index']);
+Route::get('/student', [StudentController::class, 'students']);
 
-Route::get('/students', [TeachertController::class, 'index']);
+Route::get('/students', [TeachertController::class, 'students']);
