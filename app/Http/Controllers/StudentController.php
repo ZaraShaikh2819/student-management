@@ -8,9 +8,10 @@ class StudentController extends Controller
 {
     public function index()
     {
-        $name = "Eren";
-        $course = "Laravel";
-        $marks = 85;
-        return view('students.index',compact('name','course','marks'));
+        return view('student', [
+            'name' => 'Erwin',
+            'course' => 'Laravel',
+            'marks' => 85
+        ]);
     }
 }
