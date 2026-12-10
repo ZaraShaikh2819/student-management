@@ -1,26 +1,51 @@
 <?php
-
 namespace App\Http\Controllers;
-
-use Illuminate\Http\Request;
-
 class StudentController extends Controller
 {
     public function index()
     {
-        return view('students.student', [
-            'name' => 'Erwin',
-            'course' => 'Laravel',
-            'marks' => 85
-        ]);
-    }
-    public function students()
-    {
         $students = [
-            ['name' => 'John', 'course' => 'PHP', 'marks' => 80],
-            ['name' => 'Alex', 'course' => 'Laravel', 'marks' => 90],
-            ['name' => 'Sara', 'course' => 'Python', 'marks' => 70]
+            [
+                'id' => 1,
+                'name' => 'Rahul Sharma',
+                'email' => 'rahul@gmail.com',
+                'course' => 'PHP',
+                'marks' => 85
+            ],
+            [
+                'id' => 2,
+                'name' => 'Priya Shah',
+                'email' => 'priya@gmail.com',
+
+                'course' => 'Laravel',
+                'marks' => 92
+            ],
+            [
+                'id' => 3,
+                'name' => 'Aman Khan',
+                'email' => 'aman@gmail.com',
+                'course' => 'Python',
+                'marks' => 35
+            ],
+            [
+                'id' => 4,
+                'name' => 'Sneha Patil',
+                'email' => 'sneha@gmail.com',
+                'course' => 'ReactJS',
+                'marks' => 78
+            ]
         ];
-        return view('students.student', compact('students'));
+        $totalStudents = count($students);
+        $passedStudents = count(array_filter(
+            $students,
+            fn($student) => $student['marks'] >= 40
+        ));
+        $failedStudents = $totalStudents - $passedStudents;
+        return view('students.index', compact(
+            'students',
+            'totalStudents',
+            'passedStudents',
+            'failedStudents'
+        ));
     }
 }
