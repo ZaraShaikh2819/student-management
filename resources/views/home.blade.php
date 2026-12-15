@@ -5,7 +5,7 @@
     <!-- Welcome Section -->
     <div class="d-flex justify-content-between
 
-                                        align-items-center flex-wrap gap-3 mb-4">
+                                            align-items-center flex-wrap gap-3 mb-4">
         <div>
             <h4 class="fw-bold">
                 Welcome Back, Administrator!
@@ -40,7 +40,7 @@
             </x-card>
         </div>
     </div>
-
+    <BR><BR><BR>
     <div class="row g-4 mb-4">
         <div class="col-md-6 col-xl-3">
             <div class="stat-card">
