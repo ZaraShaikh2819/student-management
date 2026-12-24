@@ -1,81 +1,155 @@
 <?php
+
 namespace App\Http\Controllers;
+
+
+use App\Models\Student;
 use Illuminate\Http\Request;
+use Illuminate\Validation\Rule;
 class StudentController extends Controller
 {
-    // Display student listing
+
+    // 1. Display all students
+
     public function index()
     {
-        $students = [
-            [
-                'id' => 1,
-                'name' => 'Rahul Sharma',
-                'email' => 'rahul@gmail.com',
-                'course' => 'PHP',
-                'marks' => 85
-            ],
-            [
-                'id' => 2,
-                'name' => 'Priya Shah',
 
-                'email' => 'priya@gmail.com',
-                'course' => 'Laravel',
-                'marks' => 92
-            ],
-            [
-                'id' => 3,
-                'name' => 'Aman Khan',
-                'email' => 'aman@gmail.com',
-                'course' => 'Python',
-                'marks' => 35
-            ],
-            [
-                'id' => 4,
-                'name' => 'Sneha Patil',
-                'email' => 'sneha@gmail.com',
-                'course' => 'ReactJS',
-                'marks' => 78
-            ]
-        ];
-        $totalStudents = count($students);
-        $passedStudents = count(array_filter(
-            $students,
-            fn($student) => $student['marks'] >= 40
-        ));
-        $failedStudents = $totalStudents - $passedStudents;
-        return view('students.index', compact(
-            'students',
-            'totalStudents',
-            'passedStudents',
-            'failedStudents'
-        ));
+        $students = Student::latest()->get();
+
+        return view('students.index', compact('students'));
+
     }
-    // Display registration form
+
+
+
+    // 2. Display registration form
+
     public function create()
     {
+
         return view('students.create');
+
     }
-    // Process registration form
+
+
+
+    // 3. Store a new student
+
     public function store(Request $request)
     {
-        // Validate submitted data
-        $validated = $request->validate([
-            'name' => 'required|string|min:3|max:100',
-            'email' => 'required|email',
+
+        $data = $request->validate([
+
+            'name' => 'required|string|min:3|max:255',
+
+            'email' => 'required|email|unique:students,email',
+
             'phone' => 'required|digits:10',
-            'course' => 'required|string',
+
+            'date_of_birth' => 'nullable|date|before:today',
+
+            'course' => 'required|string|max:255',
 
             'marks' => 'required|integer|between:0,100',
+
         ]);
-        // Only validated data is processed
-        $data = $request->only([
-            'name',
-            'email',
-            'phone',
-            'course',
-            'marks'
-        ]);
-        // Return confirmation page
-        return view('students.success', compact('data'));
+
+
+
+        Student::create($data);
+
+
+
+        return redirect()
+
+            ->route('students.index')
+
+            ->with('success', 'Student registered successfully!');
+
     }
+
+
+
+    // 4. Display individual student
+
+    public function show(Student $student)
+    {
+
+        return view('students.show', compact('student'));
+
+    }
+
+
+
+    // 5. Display edit form
+
+
+    public function edit(Student $student)
+    {
+
+        return view('students.edit', compact('student'));
+
+    }
+
+
+
+    // 6. Update existing student
+
+    public function update(Request $request, Student $student)
+    {
+
+        $data = $request->validate([
+
+            'name' => 'required|string|min:3|max:255',
+
+            'email' => [
+                'required',
+                'email',
+
+                Rule::unique('students', 'email')
+
+                    ->ignore($student->id),
+            ],
+
+            'phone' => 'required|digits:10',
+
+            'date_of_birth' => 'nullable|date|before:today',
+
+            'course' => 'required|string|max:255',
+
+            'marks' => 'required|integer|between:0,100',
+
+        ]);
+
+
+
+        $student->update($data);
+
+
+
+        return redirect()
+
+            ->route('students.index')
+
+            ->with('success', 'Student updated successfully!');
+
+    }
+
+
+
+    // 7. Delete student
+
+    public function destroy(Student $student)
+    {
+
+        $student->delete();
+
+        return redirect()
+
+            ->route('students.index')
+
+            ->with('success', 'Student deleted successfully!');
+
+    }
+
 }

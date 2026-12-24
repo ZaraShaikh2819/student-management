@@ -2,7 +2,7 @@
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\StudentController;
-use App\Http\Controllers\TeachertController;
+use App\Http\Controllers\TeacherController;
 
 Route::get('/', [PageController::class, 'home'])
     ->name('home');
@@ -16,7 +16,7 @@ Route::get('/about', [PageController::class, 'about'])
 Route::get('/contact', [PageController::class, 'contact'])
     ->name('contact');
 
-Route::get('/teacher', [TeachertController::class, 'index'])
+Route::get('/teacher', [TeacherController::class, 'index'])
     ->name('teacher.index');
 
 // Display registration form
@@ -30,13 +30,17 @@ Route::post(
     [StudentController::class, 'store']
 )->name('students.store');
 
+Route::resource('students', StudentController::class);
+
 // Display registration form
 Route::get(
     '/teacher/create',
-    [TeachertController::class, 'create']
+    [TeacherController::class, 'create']
 )->name('teacher.create');
 // Process registration form
 Route::post(
     '/teacher',
-    [TeachertController::class, 'store']
+    [TeacherController::class, 'store']
 )->name('teacher.store');
+
+Route::resource('teacher', TeacherController::class);

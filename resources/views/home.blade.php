@@ -104,7 +104,6 @@
         </div>
     </div>
 
-    PHP
     <!-- Application Information -->
     <div class="content-card mb-4 ">
         <h5 class="fw-bold mb-3">

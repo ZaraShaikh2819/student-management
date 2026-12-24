@@ -2,124 +2,154 @@
 @section('title', 'Students')
 @section('heading', 'Student Management')
 @section('content')
-    <!-- Page Header -->
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-4">
-        <div>
-            <h4 class="fw-bold">
-                Student Records
-            </h4>
-            <p class="text-muted mb-0">
-                View and manage registered students.
-            </p>
-        </div>
-        <button class="btn btn-primary">
+    <div class="container-fluid">
+        {{-- Page Header --}}
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <div>
+                <h4 class="fw-bold mb-1">Students</h4>
+                <p class="text-muted mb-0">
+                    Manage all registered students.
+                </p>
+            </div>
             <a href="{{ route('students.create') }}" class="btn btn-primary">
                 <i class="bi bi-plus-lg me-2"></i>
                 Add Student
             </a>
-        </button>
-    </div>
-    <!-- Statistics -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="stat-card">
-                <small class="text-muted">
-                    Total Students
-                </small>
-                <h3 class="fw-bold mt-2">
-                    {{ $totalStudents }}
-                </h3>
+        </div>
+        {{-- Success Message --}}
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show">
+                <i class="bi bi-check-circle me-2"></i>
+                {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert">
+                </button>
+            </div>
+        @endif
+        {{-- Student Statistics --}}
+        <div class="row g-3 mb-4">
+            <div class="col-md-4">
+                <div class="content-card">
+                    <div class="text-muted small">
+                        Total Students
+                    </div>
+                    <h3 class="fw-bold mb-0">
 
+                        {{ $students->count() }}
+                    </h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="content-card">
+                    <div class="text-muted small">
+                        Passed Students
+                    </div>
+                    <h3 class="fw-bold text-success mb-0">
+                        {{ $students->where('marks', '>=', 40)->count() }}
+                    </h3>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="content-card">
+                    <div class="text-muted small">
+                        Failed Students
+                    </div>
+                    <h3 class="fw-bold text-danger mb-0">
+                        {{ $students->where('marks', '<', 40)->count() }}
+                    </h3>
+                </div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="stat-card">
-                <small class="text-muted">
-                    Passed Students
-                </small>
-                <h3 class="fw-bold text-success mt-2">
-                    {{ $passedStudents }}
-                </h3>
+        {{-- Student Table --}}
+        <div class="content-card">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="fw-bold mb-0">
+                    Student Records
+                </h5>
+                <span class="badge bg-light text-dark">
+                    {{ $students->count() }} Records
+                </span>
             </div>
-        </div>
-        <div class="col-md-4">
-            <div class="stat-card">
-                <small class="text-muted">
-                    Failed Students
-                </small>
-                <h3 class="fw-bold text-danger mt-2">
-                    {{ $failedStudents }}
-                </h3>
-            </div>
-        </div>
-    </div>
-    <!-- Student Table -->
-    <div class="content-card">
-        <div class="d-flex justify-content-between
-                                    align-items-center mb-3">
-            <h5 class="fw-bold mb-0">
-                All Students
-            </h5>
-            <span class="badge text-bg-light">
-                {{ $totalStudents }} Records
-            </span>
-        </div>
-        <div class="table-responsive">
-            <table class="table table-hover">
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Student</th>
-                        <th>Email</th>
-                        <th>Course</th>
-                        <th>Marks</th>
-                        <th>Result</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @forelse($students as $student)
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
                         <tr>
-                            <td>
-                                #{{ $student['id'] }}
-                            </td>
-                            <td class="fw-semibold">
-                                {{ $student['name'] }}
-                            </td>
-                            <td>
-                                {{ $student['email'] }}
-                            </td>
-                            <td>
-                                <span class="badge text-bg-light">
-                                    {{ $student['course'] }}
-                                </span>
-                            </td>
-                            <td>
-                                {{ $student['marks'] }}/100
 
-                                PHP
+                            <th>ID</th>
+                            <th>Student Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Marks</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @forelse($students as $student)
+                            <tr>
+                                <td>{{ $student->id }}</td>
+                                <td class="fw-semibold">
+                                    {{ $student->name }}
+                                </td>
+                                <td>{{ $student->email }}</td>
+                                <td>{{ $student->phone }}</td>
+                                <td>
+                                    <span class="badge bg-light text-dark">
+                                        {{ $student->course }}
+                                    </span>
+                                </td>
+                                <td>
+                                    @if($student->marks >= 40)
+                                        <span class="badge bg-success">
+                                            {{ $student->marks }}
+                                        </span>
+                                    @else
+                                        <span class="badge bg-danger">
+                                            {{ $student->marks }}
+                                        </span>
+                                    @endif
+                                </td>
+                                <td>
+                                    <div class="d-flex gap-2">
+                                        <a href="{{ route('students.show', $student) }}" class="btn btn-sm btn-outline-primary"
+                                            title="View">
+                                            <i class="bi bi-eye"></i>
+                                        </a>
 
-                            </td>
-                            <td>
-                                @if($student['marks'] >= 40)
-                                    <span class="badge text-bg-success">
-                                        Pass
-                                    </span>
-                                @else
-                                    <span class="badge text-bg-danger">
-                                        Fail
-                                    </span>
-                                @endif
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="6" class="text-center py-4">
-                                No students found.
-                            </td>
-                        </tr>
-                    @endforelse
-                </tbody>
-            </table>
+                                        <a href="{{ route('students.edit', $student) }}" class="btn btn-sm btn-outline-warning"
+                                            title="Edit">
+                                            <i class="bi bi-pencil"></i>
+                                        </a>
+                                        <form action="{{ route('students.destroy', $student) }}" method="POST" onsubmit="return confirm('
+                                    Are you sure you want to delete this student?')">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                                <i class="bi bi-trash"></i>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @empty
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <i class="bi bi-people fs-1 text-muted"></i>
+                                    <h6 class="fw-bold mt-3">
+                                        No Students Found
+                                    </h6>
+                                    <p class="text-muted">
+                                        Start by registering your first student.
+                                    </p>
+                                    <a href="{{ route('students.create') }}" class="btn btn-primary">
+                                        Add Student
+                                    </a>
+                                </td>
+                            </tr>
+                        @endforelse
+                    </tbody>
+                </table>
+            </div>
         </div>
+
     </div>
 @endsection
