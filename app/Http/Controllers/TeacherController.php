@@ -86,3 +86,4 @@ class TeacherController extends Controller
             ->with('success', 'Teacher deleted successfully!');
     }
 }
+ 

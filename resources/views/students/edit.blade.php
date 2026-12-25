@@ -88,24 +88,29 @@
                         <label class="form-label">
                             Select Course
                         </label>
-                        <select name="course_id" class="form-select @error('course_id') is-invalid @enderror" required>
-                            <option value="">
-                                Choose a Course
-                            </option>
-                            @foreach($courses as $course)
-                                                <option value="{{ $course->id }}" {{ old('course_id', $student->course_id) == $course->id
-                                ? 'selected'
-                                : '' }}>
-                                                    {{ $course->name }}
-                                                </option>
-                            @endforeach
-                        </select>
-                        @error('course_id')
+                        <div class="col-md-6">
+                            <label class="form-label">
+                                Select Course
+                            </label>
+                            <select name="course_id" class="form-select @error('course_id') is-invalid @enderror" required>
+                                <option value="">
+                                    Choose a Course
+                                </option>
+                                @foreach($courses as $course)
+                                                        <option value="{{ $course->id }}" {{ old('course_id', $student->course_id) == $course->id
+                                    ? 'selected'
+                                    : '' }}>
+                                                            {{ $course->name }}
+                                                        </option>
+                                @endforeach
+                            </select>
+                            @error('course_id')
 
-                            <div class="invalid-feedback">
-                                {{ $message }}
-                            </div>
-                        @enderror
+                                <div class="invalid-feedback">
+                                    {{ $message }}
+                                </div>
+                            @enderror
+                        </div>
                     </div>
                     {{-- Marks --}}
                     <div class="col-md-6">

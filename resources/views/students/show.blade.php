@@ -72,9 +72,17 @@
                         Course
                     </label>
                     <p class="fw-semibold">
-                        {{ $student->course }}
-                    </p>
 
+                        {{ $student->courseDetails?->name ?? 'Not assigned' }}
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <label class="text-muted small">
+                        Assigned Teacher
+                    </label>
+                    <p class="fw-semibold">
+                        {{ $student->courseDetails?->teacher?->name ?? 'Not assigned' }}
+                    </p>
                 </div>
                 <div class="col-md-6">
                     <label class="text-muted small">

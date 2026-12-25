@@ -72,16 +72,14 @@
             <div class="table-responsive">
                 <table class="table table-hover align-middle">
                     <thead class="table-light">
-                        <tr>
-
-                            <th>ID</th>
-                            <th>Student Name</th>
-                            <th>Email</th>
-                            <th>Phone</th>
-                            <th>Course</th>
-                            <th>Marks</th>
-                            <th>Actions</th>
-                        </tr>
+                        <th>Id</th>
+                        <th>Student</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Course</th>
+                        <th>Marks</th>
+                        <th>Teacher</th>
+                        <th>Actions</th>
                     </thead>
                     <tbody>
                         @forelse($students as $student)
@@ -94,7 +92,8 @@
                                 <td>{{ $student->phone }}</td>
                                 <td>
                                     <span class="badge bg-light text-dark">
-                                        {{ $student->course }}
+                                        Course Details
+                                        {{ $student->courseDetails?->name ?? 'Not assigned' }}
                                     </span>
                                 </td>
                                 <td>
@@ -109,6 +108,9 @@
                                     @endif
                                 </td>
                                 <td>
+                                    {{ $student->courseDetails?->teacher?->name ?? 'Not assigned' }}
+                                </td>
+                                <td>
                                     <div class="d-flex gap-2">
                                         <a href="{{ route('students.show', $student) }}" class="btn btn-sm btn-outline-primary"
                                             title="View">
@@ -119,8 +121,9 @@
                                             title="Edit">
                                             <i class="bi bi-pencil"></i>
                                         </a>
-                                        <form action="{{ route('students.destroy', $student) }}" method="POST" onsubmit="return confirm('
-                                    Are you sure you want to delete this student?')">
+                                        <form action="{{ route('students.destroy', $student) }}" method="POST"
+                                            onsubmit="return confirm('
+                                                                                                                    Are you sure you want to delete this student?')">
                                             @csrf
                                             @method('DELETE')
                                             <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">

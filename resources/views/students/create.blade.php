@@ -84,31 +84,25 @@
                     {{-- Course --}}
                     <div class="col-md-6">
                         <label class="form-label">
-                            Course
+                            Select Course
                         </label>
-                        <select name="course" class="form-select @error('course') is-invalid @enderror" required>
+                        <select name="course_id" class="form-select @error('course_id') is-invalid @enderror" required>
                             <option value="">
-                                Select Course
+                                Choose a Course
                             </option>
-                            <option value="PHP" {{ old('course') == 'PHP' ? 'selected' : '' }}>
-                                PHP
-                            </option>
-                            <option value="Laravel" {{ old('course') == 'Laravel' ? 'selected' : '' }}>
-                                Laravel
-                            </option>
-                            <option value="Python" {{ old('course') == 'Python' ? 'selected' : '' }}>
-                                Python
-                            </option>
-                            <option value="ReactJS" {{ old('course') == 'ReactJS' ? 'selected' : '' }}>
-                                ReactJS
-                            </option>
+                            @foreach($courses as $course)
+                                <option value="{{ $course->id }}" {{ old('course_id') == $course->id ? 'selected' : '' }}>
+                                    {{ $course->name }}
+                                    — ₹{{ number_format($course->fees, 2) }}
+                                </option>
+                            @endforeach
                         </select>
-
-                        @error('course')
+                        @error('course_id')
                             <div class="invalid-feedback">
                                 {{ $message }}
                             </div>
                         @enderror
+
                     </div>
                     {{-- Marks --}}
                     <div class="col-md-6">
